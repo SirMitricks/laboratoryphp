@@ -1,0 +1,1259 @@
+// ===== КОСМИЧЕСКАЯ ТЕМА - ПОЛНЫЙ SCSS =====
+
+// Цветовая палитра космоса
+$cosmic-dark: #0a0a1a;
+$cosmic-deep: #121230;
+$cosmic-purple: #6c43f5;
+$cosmic-blue: #00d4ff;
+$cosmic-pink: #ff2a6d;
+$cosmic-cyan: #00ffcc;
+$cosmic-gold: #ffd700;
+
+// Неоновые градиенты
+$gradient-galaxy: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #6c43f5 50%, #ff2a6d 75%, #00d4ff 100%);
+$gradient-neon-cyber: linear-gradient(45deg, $cosmic-cyan, $cosmic-blue, $cosmic-purple, $cosmic-pink);
+$gradient-stars: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 1px, transparent 1px);
+
+// Эффекты свечения
+$glow-cyan: 0 0 30px rgba(0, 255, 204, 0.6), 0 0 60px rgba(0, 255, 204, 0.4), 0 0 100px rgba(0, 255, 204, 0.2);
+$glow-blue: 0 0 25px rgba(0, 212, 255, 0.5), 0 0 50px rgba(0, 212, 255, 0.3);
+$glow-purple: 0 0 35px rgba(108, 67, 245, 0.7), 0 0 70px rgba(108, 67, 245, 0.4);
+$glow-pink: 0 0 40px rgba(255, 42, 109, 0.6), 0 0 80px rgba(255, 42, 109, 0.3);
+
+// Анимации
+$transition-cosmic: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+$transition-magic: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// ===== МИКСИНЫ =====
+@mixin glass-cosmic {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin cosmic-card {
+  background: linear-gradient(
+                  135deg,
+                  rgba(255, 255, 255, 0.05) 0%,
+                  rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: $transition-cosmic;
+}
+
+@mixin neon-glow($color) {
+  box-shadow: 0 0 10px $color, 0 0 20px $color, 0 0 40px $color;
+}
+
+// ===== БАЗОВЫЕ СТИЛИ КОСМОСА =====
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jura', 'Orbitron', sans-serif;
+  background: $cosmic-dark;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+
+  // Анимированный звездный фон
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+            radial-gradient(circle at 20% 80%, rgba(108, 67, 245, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 42, 109, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%);
+    background-size: 400% 400%, 300% 300%, 200% 200%;
+    animation: cosmicFloat 20s ease-in-out infinite;
+    z-index: -2;
+  }
+
+  // Звезды
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+            radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+            radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+            radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+            radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+            radial-gradient(2px 2px at 160px 30px, #eee, transparent);
+    background-size: 200px 200px;
+    animation: twinkle 8s linear infinite;
+    z-index: -1;
+  }
+}
+
+// ===== КОНТЕЙНЕРЫ =====
+.cosmic-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.galaxy-container {
+  @include glass-cosmic;
+  border-radius: 24px;
+  padding: 3rem;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(40px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $gradient-galaxy;
+    opacity: 0.1;
+    z-index: -1;
+    animation: galaxyRotate 30s linear infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: $gradient-neon-cyber;
+    border-radius: 26px;
+    z-index: -2;
+    opacity: 0;
+    transition: $transition-cosmic;
+    filter: blur(20px);
+  }
+
+  &:hover::after {
+    opacity: 0.3;
+    animation: cyberPulse 3s ease-in-out infinite;
+  }
+}
+
+.nebula-panel {
+  @include glass-cosmic;
+  background: linear-gradient(
+                  135deg,
+                  rgba(108, 67, 245, 0.15) 0%,
+                  rgba(0, 212, 255, 0.1) 50%,
+                  rgba(255, 42, 109, 0.08) 100%
+  );
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent
+    );
+    transition: $transition-cosmic;
+  }
+
+  &:hover::before {
+    left: 100%;
+  }
+}
+
+.quantum-card {
+  @include cosmic-card;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: $gradient-neon-cyber;
+    opacity: 0;
+    transition: $transition-cosmic;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: $glow-blue;
+
+    &::after {
+      opacity: 1;
+      animation: quantumFlow 2s linear infinite;
+    }
+  }
+}
+
+// ===== ЗАГОЛОВКИ =====
+.cosmic-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: $gradient-neon-cyber;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  animation: titleGlow 4s ease-in-out infinite;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 3px;
+    background: $gradient-neon-cyber;
+    border-radius: 2px;
+    animation: titleUnderline 3s ease-in-out infinite;
+  }
+}
+
+.stellar-subtitle {
+  font-size: 1.8rem;
+  color: $cosmic-cyan;
+  margin: 2rem 0 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+
+  &::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: $cosmic-gold;
+    animation: starTwinkle 2s ease-in-out infinite;
+  }
+}
+
+// ===== ИНПУТЫ =====
+.cosmic-input {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-family: 'Jura', sans-serif;
+  transition: $transition-cosmic;
+  position: relative;
+  backdrop-filter: blur(10px);
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $cosmic-cyan;
+    background: rgba(0, 255, 204, 0.08);
+    box-shadow:
+            0 0 20px rgba(0, 255, 204, 0.3),
+            0 0 40px rgba(0, 255, 204, 0.1),
+            inset 0 0 20px rgba(0, 255, 204, 0.05);
+    transform: translateY(-2px);
+
+    &::placeholder {
+      transform: translateX(10px);
+      opacity: 0.7;
+    }
+  }
+
+  &:hover:not(:focus) {
+    border-color: rgba(0, 212, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+  }
+}
+
+.stellar-textarea {
+  @extend .cosmic-input;
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+
+  &:focus {
+    background: rgba(0, 212, 255, 0.06);
+  }
+}
+
+// Группы инпутов
+.input-group {
+  position: relative;
+  margin-bottom: 2rem;
+
+  .input-label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    color: $cosmic-cyan;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  &:focus-within {
+    .input-label {
+      color: $cosmic-blue;
+      transform: translateX(10px);
+    }
+  }
+}
+
+// ===== КНОПКИ =====
+.quantum-button {
+  background: linear-gradient(135deg, $cosmic-purple, $cosmic-blue);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: $transition-cosmic;
+  font-family: 'Jura', sans-serif;
+  backdrop-filter: blur(10px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.4),
+                    transparent
+    );
+    transition: all 0.8s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: $gradient-neon-cyber;
+    border-radius: 14px;
+    z-index: -1;
+    opacity: 0;
+    transition: $transition-cosmic;
+    filter: blur(15px);
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+            0 10px 30px rgba(108, 67, 245, 0.4),
+            0 5px 15px rgba(0, 212, 255, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+
+    &::after {
+      opacity: 0.8;
+      animation: buttonPulse 2s ease-in-out infinite;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+    transition: all 0.1s ease;
+  }
+}
+
+.neon-button-secondary {
+  @extend .quantum-button;
+  background: transparent;
+  border: 2px solid $cosmic-cyan;
+  color: $cosmic-cyan;
+
+  &:hover {
+    background: rgba(0, 255, 204, 0.1);
+    box-shadow: $glow-cyan;
+    border-color: $cosmic-blue;
+    color: white;
+  }
+}
+
+// Группы кнопок
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+
+  &.group-center {
+    justify-content: center;
+  }
+
+  &.group-right {
+    justify-content: flex-end;
+  }
+
+  &.group-vertical {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// ===== DETAILS И SUMMARY =====
+details {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin: 1rem 0;
+  overflow: hidden;
+  transition: $transition-cosmic;
+
+  &[open] {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: $glow-blue;
+  }
+}
+
+summary {
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  outline: none;
+  transition: $transition-cosmic;
+  @include flex-between;
+  position: relative;
+  color: $cosmic-cyan;
+
+  &:hover {
+    background: rgba(0, 212, 255, 0.1);
+    padding-left: 2.5rem;
+
+    &::before {
+      content: '▶';
+      position: absolute;
+      left: 1rem;
+      color: $cosmic-cyan;
+    }
+  }
+}
+
+.mainSummary {
+  background: linear-gradient(135deg, $cosmic-purple, $cosmic-blue);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 2rem;
+
+  &:hover {
+    background: linear-gradient(135deg, $cosmic-blue, $cosmic-purple);
+  }
+}
+
+details > div {
+  padding: 2rem;
+  background: rgba(248, 249, 250, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+// ===== ТАБЛИЦЫ =====
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+th, td {
+  padding: 1.2rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: $transition-cosmic;
+}
+
+th {
+  background: linear-gradient(135deg, $cosmic-purple, $cosmic-blue);
+  color: white;
+  font-weight: 600;
+}
+
+tr {
+  transition: $transition-cosmic;
+
+  &:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &:hover {
+    background: rgba(0, 212, 255, 0.05);
+  }
+}
+
+// ===== КОМПОНЕНТЫ =====
+.result-box {
+  @include cosmic-card;
+  background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 212, 255, 0.05));
+  border-color: rgba(0, 255, 204, 0.3);
+  color: white;
+}
+
+.error-box {
+  @include cosmic-card;
+  background: linear-gradient(135deg, rgba(255, 42, 109, 0.1), rgba(255, 0, 128, 0.05));
+  border-color: rgba(255, 42, 109, 0.3);
+  color: white;
+  animation: shake 0.5s ease-in-out;
+}
+
+.stats-box {
+  @include cosmic-card;
+  background: linear-gradient(135deg, rgba(108, 67, 245, 0.1), rgba(0, 212, 255, 0.05));
+  text-align: center;
+
+  p {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: $transition-cosmic;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.computer-card {
+  @include cosmic-card;
+  border: 2px solid $cosmic-blue;
+  background: rgba(52, 152, 219, 0.1);
+
+  h4 {
+    color: $cosmic-cyan;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid $cosmic-blue;
+    padding-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+}
+
+// ===== ДЕРЕВО КАТАЛОГОВ =====
+.directory-tree {
+  @include cosmic-card;
+
+  h3 {
+    color: $cosmic-cyan;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid $cosmic-blue;
+    padding-bottom: 1rem;
+    text-align: center;
+  }
+
+  .tree-controls {
+    margin-bottom: 1.5rem;
+    text-align: center;
+
+    button {
+      @extend .quantum-button;
+      margin: 0 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 1.5rem;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0.7rem;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, $cosmic-blue, transparent);
+      opacity: 0.6;
+    }
+  }
+
+  li {
+    margin: 0.3rem 0;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.8rem;
+      height: 2px;
+      background: $cosmic-blue;
+      opacity: 0.6;
+    }
+  }
+
+  .folder-item, .file-item {
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    transition: $transition-cosmic;
+
+    &:hover {
+      background: rgba(52, 152, 219, 0.1);
+    }
+  }
+
+  .folder-toggle {
+    cursor: pointer;
+    font-weight: bold;
+    color: $cosmic-cyan;
+    transition: $transition-cosmic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+
+    &:hover {
+      color: $cosmic-blue;
+      background: rgba(52, 152, 219, 0.1);
+
+      .folder-icon {
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  .folder-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    color: #666;
+  }
+
+  .file {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+
+    &:hover {
+      color: $cosmic-cyan;
+
+      .file-icon {
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  .folder-icon, .file-icon {
+    transition: $transition-cosmic;
+    font-size: 1.1em;
+  }
+}
+
+// ===== АНИМАЦИИ =====
+@keyframes cosmicFloat {
+  0%, 100% {
+    background-position: 0% 0%, 0% 0%, 0% 0%;
+  }
+  33% {
+    background-position: 50% 50%, 25% 75%, 75% 25%;
+  }
+  66% {
+    background-position: 100% 100%, 50% 50%, 25% 75%;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes galaxyRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cyberPulse {
+  0%, 100% {
+    opacity: 0.3;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(25px);
+  }
+}
+
+@keyframes quantumFlow {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 50px rgba(0, 212, 255, 0.8), 0 0 80px rgba(108, 67, 245, 0.6);
+  }
+}
+
+@keyframes titleUnderline {
+  0%, 100% {
+    width: 200px;
+    opacity: 1;
+  }
+  50% {
+    width: 300px;
+    opacity: 0.7;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    opacity: 0.8;
+    filter: blur(15px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(20px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+// ===== АДАПТИВНОСТЬ =====
+@media (max-width: 768px) {
+  .cosmic-main {
+    padding: 1rem;
+  }
+
+  .cosmic-title {
+    font-size: 2.5rem;
+  }
+
+  .galaxy-container {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .quantum-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  details > div {
+    padding: 1rem;
+  }
+
+  summary {
+    padding: 1.2rem;
+    font-size: 1.1rem;
+  }
+
+  .mainSummary {
+    font-size: 1.3rem;
+    padding: 1.5rem;
+  }
+}
+// ===== КОСМИЧЕСКИЕ КНОПКИ И ИНПУТЫ - ИСПРАВЛЕННЫЕ СТИЛИ =====
+
+// Сначала определим базовые стили для всех элементов
+%base-input {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-family: 'Jura', sans-serif;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  backdrop-filter: blur(10px);
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $cosmic-cyan;
+    background: rgba(0, 255, 204, 0.08);
+    box-shadow:
+            0 0 20px rgba(0, 255, 204, 0.3),
+            0 0 40px rgba(0, 255, 204, 0.1),
+            inset 0 0 20px rgba(0, 255, 204, 0.05);
+    transform: translateY(-2px);
+
+    &::placeholder {
+      transform: translateX(10px);
+      opacity: 0.7;
+    }
+  }
+
+  &:hover:not(:focus) {
+    border-color: rgba(0, 212, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+  }
+}
+
+%base-button {
+  background: linear-gradient(135deg, $cosmic-purple, $cosmic-blue);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  font-family: 'Jura', sans-serif;
+  backdrop-filter: blur(10px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.4),
+                    transparent
+    );
+    transition: all 0.8s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: $gradient-neon-cyber;
+    border-radius: 14px;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    filter: blur(15px);
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+            0 10px 30px rgba(108, 67, 245, 0.4),
+            0 5px 15px rgba(0, 212, 255, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+
+    &::after {
+      opacity: 0.8;
+      animation: buttonPulse 2s ease-in-out infinite;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+    transition: all 0.1s ease;
+  }
+}
+
+// Теперь применяем стили ко всем элементам
+button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+  @extend %base-button;
+
+  // Специфичные стили для разных типов кнопок
+  &[name="logout"] {
+    background: transparent;
+    border: 2px solid $cosmic-pink;
+    color: $cosmic-pink;
+
+    &:hover {
+      background: rgba(255, 42, 109, 0.1);
+      box-shadow: $glow-pink;
+      border-color: $cosmic-pink;
+      color: white;
+    }
+  }
+
+  &[name="clear"] {
+    background: transparent;
+    border: 2px solid $cosmic-gold;
+    color: $cosmic-gold;
+
+    &:hover {
+      background: rgba(255, 215, 0, 0.1);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      border-color: $cosmic-gold;
+      color: white;
+    }
+  }
+
+  &[name="login"] {
+    background: linear-gradient(135deg, $cosmic-cyan, $cosmic-blue);
+
+    &:hover {
+      box-shadow: $glow-cyan;
+    }
+  }
+
+  // Кнопки в формах
+  &[type="submit"] {
+    background: linear-gradient(135deg, $cosmic-purple, $cosmic-blue);
+    width: 100%;
+    margin-top: 1rem;
+
+    &:hover {
+      box-shadow: $glow-purple;
+    }
+  }
+}
+
+// Стили для всех полей ввода
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  @extend %base-input;
+
+  // Специфичные стили для разных типов
+  &[type="number"] {
+    font-family: 'Orbitron', monospace;
+  }
+
+  &[type="password"] {
+    letter-spacing: 2px;
+  }
+
+  &[type="email"] {
+    background: rgba(0, 212, 255, 0.05);
+
+    &:focus {
+      background: rgba(0, 212, 255, 0.08);
+    }
+  }
+}
+
+// Специальные стили для текстовых областей
+textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+
+  &[name="input_string"] {
+    min-height: 120px;
+    background: rgba(255, 255, 255, 0.06);
+
+    &:focus {
+      background: rgba(0, 212, 255, 0.08);
+    }
+  }
+
+  &[name="matrix_input"] {
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.3);
+    border-color: rgba(0, 212, 255, 0.2);
+
+    &:focus {
+      background: rgba(0, 0, 0, 0.4);
+      border-color: $cosmic-blue;
+    }
+  }
+}
+
+// Стили для селектов
+select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffcc' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 1.5rem center;
+  background-size: 12px;
+  padding-right: 3rem;
+  cursor: pointer;
+
+  option {
+    background: $cosmic-dark;
+    color: white;
+    padding: 1rem;
+  }
+
+  &:focus {
+    background: rgba(0, 255, 204, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffcc' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 1.5rem center;
+  }
+}
+
+// Специальные стили для конкретных полей
+input[name="login"],
+input[name="password"],
+input[name="email"] {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+
+  &:focus {
+    border-color: $cosmic-cyan;
+    background: rgba(0, 255, 204, 0.1);
+  }
+}
+
+// Стили для чекбоксов и радиокнопок
+input[type="checkbox"],
+input[type="radio"] {
+  display: none;
+
+  + label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: $transition-cosmic;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      margin-right: 1rem;
+      transition: $transition-cosmic;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  &[type="checkbox"] + label::before {
+    border-radius: 4px;
+  }
+
+  &[type="radio"] + label::before {
+    border-radius: 50%;
+  }
+
+  &:checked + label::before {
+    background: $cosmic-cyan;
+    border-color: $cosmic-cyan;
+    box-shadow: 0 0 10px $cosmic-cyan;
+  }
+
+  &[type="checkbox"]:checked + label::after {
+    content: '✓';
+    position: absolute;
+    left: 0.7rem;
+    color: $cosmic-dark;
+    font-weight: bold;
+  }
+}
+
+// Стили для конкретных форм
+form {
+  .cosmic-input, textarea, select {
+    margin-bottom: 1.5rem;
+  }
+
+  button, input[type="submit"] {
+    margin: 1rem 0;
+  }
+}
+
+// Группы кнопок в формах
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+
+  button, input[type="button"], input[type="submit"] {
+    flex: 1;
+    margin: 0;
+  }
+
+  // Вертикальные группы
+  &.vertical {
+    flex-direction: column;
+  }
+}
+
+// Стили для таблиц форм
+table {
+  input, textarea, select {
+    margin: 0;
+    background: rgba(255, 255, 255, 0.03);
+
+    &:focus {
+      background: rgba(0, 255, 204, 0.06);
+    }
+  }
+}
+
+// Адаптивность для мобильных
+@media (max-width: 768px) {
+  button,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  input, textarea, select {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Гарантируем что ВСЕ кнопки и инпуты имеют стили (резервные стили)
+button:not([class]) {
+  @extend %base-button !optional;
+}
+
+input:not([class]):not([type="checkbox"]):not([type="radio"]),
+textarea:not([class]),
+select:not([class]) {
+  @extend %base-input !optional;
+}
+
+// Дополнительные классы для ручного применения
+.quantum-button {
+  @extend %base-button;
+}
+
+.neon-button-secondary {
+  @extend %base-button;
+  background: transparent;
+  border: 2px solid $cosmic-cyan;
+  color: $cosmic-cyan;
+
+  &:hover {
+    background: rgba(0, 255, 204, 0.1);
+    box-shadow: $glow-cyan;
+    border-color: $cosmic-blue;
+    color: white;
+  }
+}
+
+.cosmic-input {
+  @extend %base-input;
+}
+
+.stellar-textarea {
+  @extend %base-input;
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.cosmic-select {
+  @extend %base-input;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffcc' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 1.5rem center;
+  padding-right: 3rem;
+  cursor: pointer;
+}

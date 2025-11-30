@@ -1,0 +1,1143 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Jura", "Orbitron", sans-serif;
+  background: #0a0a1a;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(108, 67, 245, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255, 42, 109, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%);
+  background-size: 400% 400%, 300% 300%, 200% 200%;
+  animation: cosmicFloat 20s ease-in-out infinite;
+  z-index: -2;
+}
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent), radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), transparent), radial-gradient(1px 1px at 90px 40px, #fff, transparent), radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.6), transparent), radial-gradient(2px 2px at 160px 30px, #eee, transparent);
+  background-size: 200px 200px;
+  animation: twinkle 8s linear infinite;
+  z-index: -1;
+}
+
+.cosmic-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.galaxy-container {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 3rem;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(40px);
+}
+.galaxy-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #6c43f5 50%, #ff2a6d 75%, #00d4ff 100%);
+  opacity: 0.1;
+  z-index: -1;
+  animation: galaxyRotate 30s linear infinite;
+}
+.galaxy-container::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffcc, #00d4ff, #6c43f5, #ff2a6d);
+  border-radius: 26px;
+  z-index: -2;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: blur(20px);
+}
+.galaxy-container:hover::after {
+  opacity: 0.3;
+  animation: cyberPulse 3s ease-in-out infinite;
+}
+
+.nebula-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(108, 67, 245, 0.15) 0%, rgba(0, 212, 255, 0.1) 50%, rgba(255, 42, 109, 0.08) 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.nebula-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.nebula-panel:hover::before {
+  left: 100%;
+}
+
+.quantum-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.quantum-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(45deg, #00ffcc, #00d4ff, #6c43f5, #ff2a6d);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.quantum-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.5), 0 0 50px rgba(0, 212, 255, 0.3);
+}
+.quantum-card:hover::after {
+  opacity: 1;
+  animation: quantumFlow 2s linear infinite;
+}
+
+.cosmic-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #00ffcc, #00d4ff, #6c43f5, #ff2a6d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  animation: titleGlow 4s ease-in-out infinite;
+}
+.cosmic-title::after {
+  content: "";
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 3px;
+  background: linear-gradient(45deg, #00ffcc, #00d4ff, #6c43f5, #ff2a6d);
+  border-radius: 2px;
+  animation: titleUnderline 3s ease-in-out infinite;
+}
+
+.stellar-subtitle {
+  font-size: 1.8rem;
+  color: #00ffcc;
+  margin: 2rem 0 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+.stellar-subtitle::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: #ffd700;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+.cosmic-input, .stellar-textarea {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-family: "Jura", sans-serif;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+.cosmic-input::placeholder, .stellar-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+.cosmic-input:focus, .stellar-textarea:focus {
+  outline: none;
+  border-color: #00ffcc;
+  background: rgba(0, 255, 204, 0.08);
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.3), 0 0 40px rgba(0, 255, 204, 0.1), inset 0 0 20px rgba(0, 255, 204, 0.05);
+  transform: translateY(-2px);
+}
+.cosmic-input:focus::placeholder, .stellar-textarea:focus::placeholder {
+  transform: translateX(10px);
+  opacity: 0.7;
+}
+.cosmic-input:hover:not(:focus), .stellar-textarea:hover:not(:focus) {
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.stellar-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.stellar-textarea:focus {
+  background: rgba(0, 212, 255, 0.06);
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.input-group .input-label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  color: #00ffcc;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+.input-group:focus-within .input-label {
+  color: #00d4ff;
+  transform: translateX(10px);
+}
+
+.quantum-button, .directory-tree .tree-controls button, .neon-button-secondary {
+  background: linear-gradient(135deg, #6c43f5, #00d4ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  font-family: "Jura", sans-serif;
+  backdrop-filter: blur(10px);
+}
+.quantum-button::before, .directory-tree .tree-controls button::before, .neon-button-secondary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: all 0.8s ease;
+}
+.quantum-button::after, .directory-tree .tree-controls button::after, .neon-button-secondary::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffcc, #00d4ff, #6c43f5, #ff2a6d);
+  border-radius: 14px;
+  z-index: -1;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: blur(15px);
+}
+.quantum-button:hover, .directory-tree .tree-controls button:hover, .neon-button-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(108, 67, 245, 0.4), 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+.quantum-button:hover::before, .directory-tree .tree-controls button:hover::before, .neon-button-secondary:hover::before {
+  left: 100%;
+}
+.quantum-button:hover::after, .directory-tree .tree-controls button:hover::after, .neon-button-secondary:hover::after {
+  opacity: 0.8;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+.quantum-button:active, .directory-tree .tree-controls button:active, .neon-button-secondary:active {
+  transform: translateY(-1px);
+  transition: all 0.1s ease;
+}
+
+.neon-button-secondary {
+  background: transparent;
+  border: 2px solid #00ffcc;
+  color: #00ffcc;
+}
+.neon-button-secondary:hover {
+  background: rgba(0, 255, 204, 0.1);
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.6), 0 0 60px rgba(0, 255, 204, 0.4), 0 0 100px rgba(0, 255, 204, 0.2);
+  border-color: #00d4ff;
+  color: white;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.button-group.group-center {
+  justify-content: center;
+}
+.button-group.group-right {
+  justify-content: flex-end;
+}
+.button-group.group-vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+details {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin: 1rem 0;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+details[open] {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.5), 0 0 50px rgba(0, 212, 255, 0.3);
+}
+
+summary {
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  outline: none;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  color: #00ffcc;
+}
+summary:hover {
+  background: rgba(0, 212, 255, 0.1);
+  padding-left: 2.5rem;
+}
+summary:hover::before {
+  content: "▶";
+  position: absolute;
+  left: 1rem;
+  color: #00ffcc;
+}
+
+.mainSummary {
+  background: linear-gradient(135deg, #6c43f5, #00d4ff);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 2rem;
+}
+.mainSummary:hover {
+  background: linear-gradient(135deg, #00d4ff, #6c43f5);
+}
+
+details > div {
+  padding: 2rem;
+  background: rgba(248, 249, 250, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+th, td {
+  padding: 1.2rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+th {
+  background: linear-gradient(135deg, #6c43f5, #00d4ff);
+  color: white;
+  font-weight: 600;
+}
+
+tr {
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+tr:hover {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.result-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 212, 255, 0.05));
+  border-color: rgba(0, 255, 204, 0.3);
+  color: white;
+}
+
+.error-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  background: linear-gradient(135deg, rgba(255, 42, 109, 0.1), rgba(255, 0, 128, 0.05));
+  border-color: rgba(255, 42, 109, 0.3);
+  color: white;
+  animation: shake 0.5s ease-in-out;
+}
+
+.stats-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  background: linear-gradient(135deg, rgba(108, 67, 245, 0.1), rgba(0, 212, 255, 0.05));
+  text-align: center;
+}
+.stats-box p {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.stats-box p:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.computer-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 2px solid #00d4ff;
+  background: rgba(52, 152, 219, 0.1);
+}
+.computer-card h4 {
+  color: #00ffcc;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #00d4ff;
+  padding-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.directory-tree {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.directory-tree h3 {
+  color: #00ffcc;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #00d4ff;
+  padding-bottom: 1rem;
+  text-align: center;
+}
+.directory-tree .tree-controls {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.directory-tree .tree-controls button {
+  margin: 0 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+.directory-tree ul {
+  list-style: none;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.directory-tree ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.7rem;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #00d4ff, transparent);
+  opacity: 0.6;
+}
+.directory-tree li {
+  margin: 0.3rem 0;
+  position: relative;
+}
+.directory-tree li::before {
+  content: "";
+  position: absolute;
+  left: -0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.8rem;
+  height: 2px;
+  background: #00d4ff;
+  opacity: 0.6;
+}
+.directory-tree .folder-item, .directory-tree .file-item {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.directory-tree .folder-item:hover, .directory-tree .file-item:hover {
+  background: rgba(52, 152, 219, 0.1);
+}
+.directory-tree .folder-toggle {
+  cursor: pointer;
+  font-weight: bold;
+  color: #00ffcc;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+.directory-tree .folder-toggle:hover {
+  color: #00d4ff;
+  background: rgba(52, 152, 219, 0.1);
+}
+.directory-tree .folder-toggle:hover .folder-icon {
+  transform: scale(1.2);
+}
+.directory-tree .folder-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  color: #666;
+}
+.directory-tree .file {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.directory-tree .file:hover {
+  color: #00ffcc;
+}
+.directory-tree .file:hover .file-icon {
+  transform: scale(1.2);
+}
+.directory-tree .folder-icon, .directory-tree .file-icon {
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  font-size: 1.1em;
+}
+
+@keyframes cosmicFloat {
+  0%, 100% {
+    background-position: 0% 0%, 0% 0%, 0% 0%;
+  }
+  33% {
+    background-position: 50% 50%, 25% 75%, 75% 25%;
+  }
+  66% {
+    background-position: 100% 100%, 50% 50%, 25% 75%;
+  }
+}
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+@keyframes galaxyRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cyberPulse {
+  0%, 100% {
+    opacity: 0.3;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(25px);
+  }
+}
+@keyframes quantumFlow {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 50px rgba(0, 212, 255, 0.8), 0 0 80px rgba(108, 67, 245, 0.6);
+  }
+}
+@keyframes titleUnderline {
+  0%, 100% {
+    width: 200px;
+    opacity: 1;
+  }
+  50% {
+    width: 300px;
+    opacity: 0.7;
+  }
+}
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+@keyframes buttonPulse {
+  0%, 100% {
+    opacity: 0.8;
+    filter: blur(15px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(20px);
+  }
+}
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+@media (max-width: 768px) {
+  .cosmic-main {
+    padding: 1rem;
+  }
+  .cosmic-title {
+    font-size: 2.5rem;
+  }
+  .galaxy-container {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  .quantum-button, .neon-button-secondary, .directory-tree .tree-controls button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+  .button-group {
+    flex-direction: column;
+  }
+  details > div {
+    padding: 1rem;
+  }
+  summary {
+    padding: 1.2rem;
+    font-size: 1.1rem;
+  }
+  .mainSummary {
+    font-size: 1.3rem;
+    padding: 1.5rem;
+  }
+}
+.cosmic-select, .cosmic-input, .stellar-textarea, input:not([class]):not([type=checkbox]):not([type=radio]),
+textarea:not([class]),
+select:not([class]), input[type=text],
+input[type=password],
+input[type=email],
+input[type=number],
+input[type=search],
+textarea,
+select {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-family: "Jura", sans-serif;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+.cosmic-select::placeholder, .cosmic-input::placeholder, .stellar-textarea::placeholder, input:not([class]):not([type=checkbox]):not([type=radio])::placeholder,
+textarea:not([class])::placeholder,
+select:not([class])::placeholder, input[type=text]::placeholder,
+input[type=password]::placeholder,
+input[type=email]::placeholder,
+input[type=number]::placeholder,
+input[type=search]::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+.cosmic-select:focus, .cosmic-input:focus, .stellar-textarea:focus, input:focus:not([class]):not([type=checkbox]):not([type=radio]), input[type=text]:focus,
+input[type=password]:focus,
+input[type=email]:focus,
+input[type=number]:focus,
+input[type=search]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #00ffcc;
+  background: rgba(0, 255, 204, 0.08);
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.3), 0 0 40px rgba(0, 255, 204, 0.1), inset 0 0 20px rgba(0, 255, 204, 0.05);
+  transform: translateY(-2px);
+}
+.cosmic-select:focus::placeholder, .cosmic-input:focus::placeholder, .stellar-textarea:focus::placeholder, input:focus:not([class]):not([type=checkbox]):not([type=radio])::placeholder, input[type=text]:focus::placeholder,
+input[type=password]:focus::placeholder,
+input[type=email]:focus::placeholder,
+input[type=number]:focus::placeholder,
+input[type=search]:focus::placeholder,
+textarea:focus::placeholder,
+select:focus::placeholder {
+  transform: translateX(10px);
+  opacity: 0.7;
+}
+.cosmic-select:hover:not(:focus), .cosmic-input:hover:not(:focus), .stellar-textarea:hover:not(:focus), input:hover:not(:focus):not([class]):not([type=checkbox]):not([type=radio]), input[type=text]:hover:not(:focus),
+input[type=password]:hover:not(:focus),
+input[type=email]:hover:not(:focus),
+input[type=number]:hover:not(:focus),
+input[type=search]:hover:not(:focus),
+textarea:hover:not(:focus),
+select:hover:not(:focus) {
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.quantum-button, .neon-button-secondary, .directory-tree .tree-controls button, button:not([class]), button,
+input[type=submit],
+input[type=button],
+input[type=reset] {
+  background: linear-gradient(135deg, #6c43f5, #00d4ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  font-family: "Jura", sans-serif;
+  backdrop-filter: blur(10px);
+}
+.quantum-button::before, .neon-button-secondary::before, .directory-tree .tree-controls button::before, button:not([class])::before, button::before,
+input[type=submit]::before,
+input[type=button]::before,
+input[type=reset]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: all 0.8s ease;
+}
+.quantum-button::after, .neon-button-secondary::after, .directory-tree .tree-controls button::after, button:not([class])::after, button::after,
+input[type=submit]::after,
+input[type=button]::after,
+input[type=reset]::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffcc, #00d4ff, #6c43f5, #ff2a6d);
+  border-radius: 14px;
+  z-index: -1;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: blur(15px);
+}
+.quantum-button:hover, .neon-button-secondary:hover, .directory-tree .tree-controls button:hover, button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+input[type=reset]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(108, 67, 245, 0.4), 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+.quantum-button:hover::before, .neon-button-secondary:hover::before, .directory-tree .tree-controls button:hover::before, button:hover::before,
+input[type=submit]:hover::before,
+input[type=button]:hover::before,
+input[type=reset]:hover::before {
+  left: 100%;
+}
+.quantum-button:hover::after, .neon-button-secondary:hover::after, .directory-tree .tree-controls button:hover::after, button:hover::after,
+input[type=submit]:hover::after,
+input[type=button]:hover::after,
+input[type=reset]:hover::after {
+  opacity: 0.8;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+.quantum-button:active, .neon-button-secondary:active, .directory-tree .tree-controls button:active, button:active,
+input[type=submit]:active,
+input[type=button]:active,
+input[type=reset]:active {
+  transform: translateY(-1px);
+  transition: all 0.1s ease;
+}
+
+button[name=logout],
+input[type=submit][name=logout],
+input[type=button][name=logout],
+input[type=reset][name=logout] {
+  background: transparent;
+  border: 2px solid #ff2a6d;
+  color: #ff2a6d;
+}
+button[name=logout]:hover,
+input[type=submit][name=logout]:hover,
+input[type=button][name=logout]:hover,
+input[type=reset][name=logout]:hover {
+  background: rgba(255, 42, 109, 0.1);
+  box-shadow: 0 0 40px rgba(255, 42, 109, 0.6), 0 0 80px rgba(255, 42, 109, 0.3);
+  border-color: #ff2a6d;
+  color: white;
+}
+button[name=clear],
+input[type=submit][name=clear],
+input[type=button][name=clear],
+input[type=reset][name=clear] {
+  background: transparent;
+  border: 2px solid #ffd700;
+  color: #ffd700;
+}
+button[name=clear]:hover,
+input[type=submit][name=clear]:hover,
+input[type=button][name=clear]:hover,
+input[type=reset][name=clear]:hover {
+  background: rgba(255, 215, 0, 0.1);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  border-color: #ffd700;
+  color: white;
+}
+button[name=login],
+input[type=submit][name=login],
+input[type=button][name=login],
+input[type=reset][name=login] {
+  background: linear-gradient(135deg, #00ffcc, #00d4ff);
+}
+button[name=login]:hover,
+input[type=submit][name=login]:hover,
+input[type=button][name=login]:hover,
+input[type=reset][name=login]:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.6), 0 0 60px rgba(0, 255, 204, 0.4), 0 0 100px rgba(0, 255, 204, 0.2);
+}
+button[type=submit],
+input[type=submit][type=submit],
+input[type=button][type=submit],
+input[type=reset][type=submit] {
+  background: linear-gradient(135deg, #6c43f5, #00d4ff);
+  width: 100%;
+  margin-top: 1rem;
+}
+button[type=submit]:hover,
+input[type=submit][type=submit]:hover,
+input[type=button][type=submit]:hover,
+input[type=reset][type=submit]:hover {
+  box-shadow: 0 0 35px rgba(108, 67, 245, 0.7), 0 0 70px rgba(108, 67, 245, 0.4);
+}
+
+input[type=text][type=number],
+input[type=password][type=number],
+input[type=email][type=number],
+input[type=number][type=number],
+input[type=search][type=number],
+textarea[type=number],
+select[type=number] {
+  font-family: "Orbitron", monospace;
+}
+input[type=text][type=password],
+input[type=password][type=password],
+input[type=email][type=password],
+input[type=number][type=password],
+input[type=search][type=password],
+textarea[type=password],
+select[type=password] {
+  letter-spacing: 2px;
+}
+input[type=text][type=email],
+input[type=password][type=email],
+input[type=email][type=email],
+input[type=number][type=email],
+input[type=search][type=email],
+textarea[type=email],
+select[type=email] {
+  background: rgba(0, 212, 255, 0.05);
+}
+input[type=text][type=email]:focus,
+input[type=password][type=email]:focus,
+input[type=email][type=email]:focus,
+input[type=number][type=email]:focus,
+input[type=search][type=email]:focus,
+textarea[type=email]:focus,
+select[type=email]:focus {
+  background: rgba(0, 212, 255, 0.08);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+textarea[name=input_string] {
+  min-height: 120px;
+  background: rgba(255, 255, 255, 0.06);
+}
+textarea[name=input_string]:focus {
+  background: rgba(0, 212, 255, 0.08);
+}
+textarea[name=matrix_input] {
+  font-family: "Courier New", monospace;
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 212, 255, 0.2);
+}
+textarea[name=matrix_input]:focus {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: #00d4ff;
+}
+
+select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffcc' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 1.5rem center;
+  background-size: 12px;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+select option {
+  background: #0a0a1a;
+  color: white;
+  padding: 1rem;
+}
+select:focus {
+  background: rgba(0, 255, 204, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffcc' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 1.5rem center;
+}
+
+input[name=login],
+input[name=password],
+input[name=email] {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+input[name=login]:focus,
+input[name=password]:focus,
+input[name=email]:focus {
+  border-color: #00ffcc;
+  background: rgba(0, 255, 204, 0.1);
+}
+
+input[type=checkbox],
+input[type=radio] {
+  display: none;
+}
+input[type=checkbox] + label,
+input[type=radio] + label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+input[type=checkbox] + label:hover,
+input[type=radio] + label:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+input[type=checkbox] + label::before,
+input[type=radio] + label::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  margin-right: 1rem;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  background: rgba(255, 255, 255, 0.05);
+}
+input[type=checkbox][type=checkbox] + label::before,
+input[type=radio][type=checkbox] + label::before {
+  border-radius: 4px;
+}
+input[type=checkbox][type=radio] + label::before,
+input[type=radio][type=radio] + label::before {
+  border-radius: 50%;
+}
+input[type=checkbox]:checked + label::before,
+input[type=radio]:checked + label::before {
+  background: #00ffcc;
+  border-color: #00ffcc;
+  box-shadow: 0 0 10px #00ffcc;
+}
+input[type=checkbox][type=checkbox]:checked + label::after,
+input[type=radio][type=checkbox]:checked + label::after {
+  content: "✓";
+  position: absolute;
+  left: 0.7rem;
+  color: #0a0a1a;
+  font-weight: bold;
+}
+
+form .cosmic-input, form .stellar-textarea, form textarea, form select {
+  margin-bottom: 1.5rem;
+}
+form button, form input[type=submit] {
+  margin: 1rem 0;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.button-group button, .button-group input[type=button], .button-group input[type=submit] {
+  flex: 1;
+  margin: 0;
+}
+.button-group.vertical {
+  flex-direction: column;
+}
+
+table input, table textarea, table select {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+table input:focus, table textarea:focus, table select:focus {
+  background: rgba(0, 255, 204, 0.06);
+}
+
+@media (max-width: 768px) {
+  button,
+  input[type=submit],
+  input[type=button],
+  input[type=reset] {
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  .button-group {
+    flex-direction: column;
+  }
+  input, textarea, select {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+.neon-button-secondary {
+  background: transparent;
+  border: 2px solid #00ffcc;
+  color: #00ffcc;
+}
+.neon-button-secondary:hover {
+  background: rgba(0, 255, 204, 0.1);
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.6), 0 0 60px rgba(0, 255, 204, 0.4), 0 0 100px rgba(0, 255, 204, 0.2);
+  border-color: #00d4ff;
+  color: white;
+}
+
+.stellar-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.cosmic-select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffcc' d='M6 8L2 4h8z'/%3E%3C/svg%3E") no-repeat right 1.5rem center;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+/*# sourceMappingURL=style.css.map */
